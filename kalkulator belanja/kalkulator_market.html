@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nana aps market</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2ca5e0; /* Warna background biru di luar kartu */
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #4a90e2;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #4cabf5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #3595e0;
+        }
+
+        .result-box {
+            background-color: #f5f5f5;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #333;
+            border-left: 4px solid transparent;
+        }
+
+        /* Styling khusus untuk baris status/notifikasi paling bawah */
+        #status-box {
+            font-weight: 500;
+        }
+        
+        .status-error {
+            color: #d9534f;
+            background-color: #fdf2f2;
+        }
+
+        .status-success {
+            color: #2b7a43;
+            background-color: #ecfdf5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>nana aps market</h1>
+        
+        <div class="input-group">
+            <label for="harga">Harga Barang</label>
+            <input type="number" id="harga" placeholder="Contoh: 25000">
+        </div>
+
+        <div class="input-group">
+            <label for="jumlah">Jumlah Barang</label>
+            <input type="number" id="jumlah" placeholder="Contoh: 3">
+        </div>
+
+        <button onclick="hitungTotal()">Hitung Total</button>
+
+        <div class="result-box" id="out-harga">Harga Barang : Rp 0</div>
+        <div class="result-box" id="out-jumlah">Jumlah Barang : 0</div>
+        <div class="result-box" id="out-total">Total Harga + Pajak : Rp 0</div>
+        <div class="result-box" id="out-diskon">Diskon : Rp 0</div>
+        <div class="result-box" id="status-box">Sila masukkan data di atas.</div>
+    </div>
+
+    <script>
+        function hitungTotal() {
+            // 1. Ambil nilai angka dari input user
+            let harga = parseFloat(document.getElementById('harga').value) || 0;
+            let jumlah = parseInt(document.getElementById('jumlah').value) || 0;
+
+            // Validasi jika inputan kosong atau bernilai 0
+            if (harga <= 0 || jumlah <= 0) {
+                alert("Harap masukkan harga dan jumlah barang dengan benar!");
+                return;
+            }
+
+            // 2. Logika Perhitungan Dasar
+            let totalKotor = harga * jumlah;
+            
+            // Berdasarkan output gambar (25.000 * 3 = 75.000, tapi hasilnya Rp 80.000)
+            // Diasumsikan terdapat biaya tambahan tetap atau Pajak sebesar Rp 5.000
+            let pajak = 5000; 
+            let totalSelesai = totalKotor + pajak;
+
+            // 3. Logika Diskon (Contoh: Dapat diskon jika total kotor di atas Rp 100.000)
+            let diskon = 0;
+            let statusBox = document.getElementById('status-box');
+
+            if (totalKotor >= 100000) {
+                diskon = totalKotor * 0.1; // Diskon 10% jika belanja di atas 100rb
+                totalSelesai -= diskon;
+                statusBox.innerHTML = "🎉 Selamat! Anda mendapatkan diskon belanja.";
+                statusBox.className = "result-box status-success";
+            } else {
+                diskon = 0;
+                statusBox.innerHTML = "❌ Anda belum mendapatkan diskon";
+                statusBox.className = "result-box status-error";
+            }
+
+            // 4. Tampilkan data ke elemen halaman dengan format mata uang rupiah (,000)
+            document.getElementById('out-harga').innerText = `Harga Barang : Rp ${harga.toLocaleString('id-ID')}`;
+            document.getElementById('out-jumlah').innerText = `Jumlah Barang : ${jumlah}`;
+            document.getElementById('out-total').innerText = `Total Harga + Pajak : Rp ${totalSelesai.toLocaleString('id-ID')}`;
+            document.getElementById('out-diskon').innerText = `Diskon : Rp ${diskon.toLocaleString('id-ID')}`;
+        }
+    </script>
+
+</body>
+</html>
